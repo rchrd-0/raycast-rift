@@ -1,0 +1,53 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "ray-rift",
+  "private": true,
+  "description": "Navigate Rift workspaces and windows from Raycast.",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "author": "rchrd",
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt --write",
+    "fmt:check": "oxfmt --check",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun run lint && bun run fmt:check"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.16.2",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^5.7.3"
+  },
+  "icon": "extension-icon.png",
+  "commands": [
+    {
+      "name": "switch-workspace",
+      "title": "Switch Workspace",
+      "subtitle": "Rift",
+      "description": "Browse Rift workspaces and move the current window",
+      "mode": "view"
+    },
+    {
+      "name": "search-windows",
+      "title": "Search Windows",
+      "subtitle": "Rift",
+      "description": "Find, focus, and move windows across Rift workspaces",
+      "mode": "view"
+    }
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "title": "Rift"
+}

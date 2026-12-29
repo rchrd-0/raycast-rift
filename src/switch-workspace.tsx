@@ -21,7 +21,7 @@ function MoveActions({ from, to, source }: { from: Workspace; to: Workspace; sou
             run={() => rift.move(from, source, to, follow)}
           />
         ) : (
-          <ActionPanel.Submenu key={title} title={title} icon={icon} shortcut={shortcut}>
+          <ActionPanel.Submenu key={title} title={`${title}…`} icon={icon} shortcut={shortcut}>
             {candidates.map((window) => (
               <RiftAction
                 key={windowKey(window)}
@@ -40,7 +40,7 @@ function MoveActions({ from, to, source }: { from: Workspace; to: Workspace; sou
 function LayoutActions({ workspace }: { workspace: Workspace }) {
   return (
     <ActionPanel.Section title="Layout">
-      <ActionPanel.Submenu title="Change Layout" icon={Icon.WindowLayout}>
+      <ActionPanel.Submenu title="Change Layout…" icon={Icon.WindowLayout}>
         {Object.entries(layouts).map(([mode, name]) => (
           <RiftAction
             key={mode}

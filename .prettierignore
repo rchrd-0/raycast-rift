@@ -1,0 +1,4 @@
+dist/
+raycast-env.d.ts
+package-lock.json
+.plans/

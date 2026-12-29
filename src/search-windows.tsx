@@ -25,7 +25,7 @@ function WindowActions({ window, workspace, current, destinations, refresh }: Wi
       )}
       {destinations.length > 0 && (
         <ActionPanel.Submenu
-          title="Move to Workspace"
+          title="Move to Workspace…"
           icon={Icon.Move}
           shortcut={{ modifiers: ["cmd", "shift"], key: "return" }}
         >

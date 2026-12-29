@@ -1,41 +1,25 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "ray-rift",
-  "private": true,
-  "description": "Navigate Rift workspaces and windows from Raycast.",
-  "categories": [
-    "Productivity"
-  ],
-  "license": "MIT",
-  "author": "rchrd",
-  "scripts": {
-    "build": "ray build -e dist -o dist",
-    "dev": "ray develop",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt --write",
-    "fmt:check": "oxfmt --check",
-    "typecheck": "tsc --noEmit",
-    "check": "bun run typecheck && bun run lint && bun run fmt:check && bun test"
-  },
-  "dependencies": {
-    "@raycast/api": "^2.16.2",
-    "@raycast/utils": "^2.3.3"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.0",
-    "@types/react": "^19.0.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "typescript": "^5.7.3"
-  },
+  "name": "raycast-rift",
+  "title": "Rift Manager",
+  "description": "Switch workspaces, change layouts, and find or move windows in Rift.",
   "icon": "extension-icon.png",
+  "author": "rchrd",
+  "license": "MIT",
+  "private": true,
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "platforms": [
+    "macOS"
+  ],
   "commands": [
     {
       "name": "switch-workspace",
       "title": "Switch Workspace",
       "subtitle": "Rift",
-      "description": "Browse Rift workspaces and move the current window",
+      "description": "Switch to a Rift workspace, move the current window, or change the layout",
       "mode": "view"
     },
     {
@@ -46,8 +30,27 @@
       "mode": "view"
     }
   ],
-  "platforms": [
-    "macOS"
-  ],
-  "title": "Rift"
+  "dependencies": {
+    "@raycast/api": "^2.18.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run lint"
+  }
 }
